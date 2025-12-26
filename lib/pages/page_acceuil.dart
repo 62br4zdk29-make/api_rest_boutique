@@ -4,17 +4,17 @@ import 'package:api_rest_boutique/utils/components/end_drawer_perso.dart';
 import 'package:api_rest_boutique/utils/services/api_services.dart';
 import 'package:flutter/material.dart';
 
-class PageAcceuil extends StatefulWidget { 
+class PageAcceuil extends StatefulWidget {
   const PageAcceuil({super.key});
 
   @override
   State<PageAcceuil> createState() => PageAcceuilState();
 }
 
-class PageAcceuilState extends State<PageAcceuil> { 
+class PageAcceuilState extends State<PageAcceuil> {
   List<Map<String, dynamic>> data = [];
   bool _isloading = false;
-  
+
   @override
   void initState() {
     super.initState();
@@ -22,9 +22,10 @@ class PageAcceuilState extends State<PageAcceuil> {
     setState(() {
       _isloading = true;
     });
-    
-    apiServices.getData("https://jsonplaceholder.typicode.com/users").then((result) 
-    {
+
+    apiServices.getData("https://jsonplaceholder.typicode.com/users").then((
+      result,
+    ) {
       print(jsonEncode(result));
       setState(() {
         _isloading = false;
@@ -32,7 +33,7 @@ class PageAcceuilState extends State<PageAcceuil> {
       });
     });
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,38 +56,43 @@ class PageAcceuilState extends State<PageAcceuil> {
               ),
               borderRadius: BorderRadius.all(Radius.circular(10)),
             ),
-            child: _isloading 
-            ? Center(child: CircularProgressIndicator()) 
-            : ((data.length > 0) 
-            ? ListView.separated(
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    leading: CircleAvatar(
-                      backgroundImage: NetworkImage("https://i.pravatar.cc/150?img=${data[index]['id']}"),
-                      radius: 60,
-                    ),
-                    title: Text(data[index]['name']),
-                    subtitle: Text(data[index]['email']),
-                  );
-                },
-                separatorBuilder: (context, index) {
-                  return Divider(
-                    color: Theme.of(context).colorScheme.tertiary,
-                    thickness: 4,
-                  );
-                },
-                itemCount: data.length,
-              ) 
-            : Center(
-                child: Text(
-                  "liste vide", 
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-              )
-            ), 
+            child: _isloading
+                ? Center(child: CircularProgressIndicator())
+                : ((data.length > 0)
+                      ? ListView.separated(
+                          itemBuilder: (context, index) {
+                            return 
+                            ListTile(
+                              onTap: () {
+                              Navigator.pushNamed(context, "/page-details-profil");
+                             },
+                              leading: CircleAvatar(
+                                backgroundImage: NetworkImage(
+                                  "https://i.pravatar.cc/150?img=${data[index]['id']}",
+                                ),
+                                radius: 60,
+                              ),
+                              title: Text(data[index]['name']),
+                              subtitle: Text(data[index]['email']),
+                            );
+                          },
+                          separatorBuilder: (context, index) {
+                            return Divider(
+                              color: Theme.of(context).colorScheme.tertiary,
+                              thickness: 4,
+                            );
+                          },
+                          itemCount: data.length,
+                        )
+                      : Center(
+                          child: Text(
+                            "liste vide",
+                            style: Theme.of(context).textTheme.headlineMedium,
+                          ),
+                        )),
           ),
         ),
       ),
-    );  
+    );
   }
 }
